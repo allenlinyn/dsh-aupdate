@@ -65,6 +65,8 @@ window.__ModuleLoader__.load({
     const COPY = {
       zh: {
         title: '插件自动更新',
+        upCopyList: '复制更新清单',
+        upCopyListFail: '复制失败，请手动复制',
         subtitle: '定时检查 registry，发现新版本就装好并就地生效',
         secGeneral: '基本设置',
         secSchedule: '调度与范围',
@@ -490,6 +492,8 @@ window.__ModuleLoader__.load({
       },
       en: {
         title: 'Plugin auto-update',
+        upCopyList: 'Copy update list',
+        upCopyListFail: 'Copy failed',
         subtitle: 'Checks the registry on a timer and applies new versions in place',
         secGeneral: 'Basics',
         secSchedule: 'Schedule and scope',
@@ -4588,6 +4592,17 @@ window.__ModuleLoader__.load({
       const isRunning = state?.running === true || action !== null
       const oneBusyName = action !== null && action.kind === 'one' ? action.name : ''
 
+      const doCopyList = async () => {
+        const list = filteredUpdates
+        const text = list.map((u) => '- ' + u.name + ': ' + u.from + ' -> ' + u.to).join('\n')
+        try {
+          await navigator.clipboard.writeText(text)
+          setHint(LANG === 'en' ? 'Copied ' + list.length + ' item(s)' : '已复制 ' + list.length + ' 项')
+        } catch {
+          setHint(T.upCopyListFail)
+        }
+      }
+
       const doCancel = useCallback(async () => {
         if (watchRef.current) watchRef.current.action.cancelled = true
         setAction((prev) => (prev ? { ...prev, cancelled: true } : prev))
@@ -4658,6 +4673,12 @@ window.__ModuleLoader__.load({
             query !== '' ? h('button', { type: 'button', className: 'dsh-au-upclear', onClick: () => setQuery(''), 'aria-label': 'clear' }, '×') : null,
           ),
           h('div', { className: 'dsh-au-upbarbtns' },
+            h('button', {
+              type: 'button',
+              className: 'dsh-au-upbtn-ghost',
+              disabled: updates.length === 0 || isRunning,
+              onClick: () => { void doCopyList() },
+            }, T.upCopyList),
             h('button', {
               type: 'button',
               className: 'dsh-au-upbtn-ghost',
