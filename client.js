@@ -189,6 +189,7 @@ window.__ModuleLoader__.load({
         upNotesLess: '收起部分',
         upNotesOrigin: '原文',
         upUpdatedToast: '{n} 已更新到最新版本',
+        upAllUpdatedToast: '已更新 {n} 个插件，正在刷新可更新列表…',
         upUpdateFail: '更新未完成：',
         upAutoRefreshHint: '数据来自本机 dsh-aupdate 后端 · 共 {n} 个已安装依赖',
         upSearchPlaceholder: '搜索插件名称…',
@@ -616,6 +617,7 @@ window.__ModuleLoader__.load({
         upNotesLess: 'Show less',
         upNotesOrigin: 'Source',
         upUpdatedToast: '{n} updated',
+        upAllUpdatedToast: 'Updated {n} plugin(s); refreshing the list…',
         upUpdateFail: 'Update did not finish: ',
         upAutoRefreshHint: 'Served locally by dsh-aupdate · {n} installed dependencies',
         upSearchPlaceholder: 'Search plugins…',
@@ -4244,6 +4246,20 @@ window.__ModuleLoader__.load({
       return { name, from: from || '?', to }
     }
 
+    /** 从 lastRun.installed（形如 "name@version" / "name@version !failed"）取出真正装成的包名。 */
+    function upInstalledNames(last) {
+      const out = []
+      const rows = Array.isArray(last?.installed) ? last.installed : []
+      for (const row of rows) {
+        if (typeof row !== 'string' || row.endsWith('!failed')) continue
+        const clean = row.replace(/\s+!failed$/u, '').trim()
+        const at = clean.lastIndexOf('@')
+        const pkg = (at > 0 ? clean.slice(0, at) : clean).trim()
+        if (pkg !== '' && !out.includes(pkg)) out.push(pkg)
+      }
+      return out
+    }
+
     /** 头像缩写字：去掉 scope，取字母数字首字符（最多 2 个）。 */
     function upMonogram(name) {
       const base = String(name || '').split('/').pop() || ''
@@ -4507,6 +4523,9 @@ window.__ModuleLoader__.load({
         if (sent.payload?.started === false) {
           // 已有一轮在跑：直接跟着它的进度，等它结束即可。
           watchRef.current = { action: { kind: 'check', silent: true, at: Date.now() }, sawRunning: false, at: Date.now() }
+        } else if (watchRef.current !== null) {
+          // /run 在回话前已同步挂上 running：之后看到 running === false 就是这一轮结束了。
+          watchRef.current.sawRunning = true
         }
         void reload()
       }, [post, reload])
@@ -4524,7 +4543,7 @@ window.__ModuleLoader__.load({
         })()
       }, [reload, launch])
 
-      // 轮询：跟踪进行中任务；单包更新完后自动补一轮全量 check，恢复完整可更新列表。
+      // 轮询：跟踪进行中任务；更新（全部或单个）装完后自动补一轮全量 check，恢复完整可更新列表。
       const runningFlag = state?.running === true || action !== null
       useEffect(() => {
         let stopped = false
@@ -4538,21 +4557,40 @@ window.__ModuleLoader__.load({
           const finished = w.sawRunning || Date.now() - w.at > 8000
           if (!finished) return
           watchRef.current = null
-          if (w.action.kind === 'one' && !w.action.cancelled) {
-            // 先乐观隐藏刚装完的包，再用全量 check 校正列表。
-            setRemoved((prev) => prev.includes(w.action.name) ? prev : [...prev, w.action.name])
-            setHint(T.upUpdatedToast.replace('{n}', w.action.name))
-            await reload()
+          if (w.action.kind === 'one' || w.action.kind === 'all') {
+            const succeeded = upInstalledNames(next.lastRun)
+            const names = w.action.kind === 'one' ? succeeded.filter((n) => n === w.action.name) : succeeded
+            if (names.length > 0) {
+              // 先乐观隐藏已装成的包：update 轮的 lastRun.updates 仍是装前清单，直接 reload 会把它们再列出来。
+              setRemoved((prev) => Array.from(new Set(prev.concat(names))))
+            }
+            if (w.action.cancelled) setHint(T.upCancelled)
+            else if (w.action.kind === 'all' && names.length > 0) setHint(T.upAllUpdatedToast.replace('{n}', String(names.length)))
+            else if (w.action.kind === 'one' && names.length > 0) setHint(T.upUpdatedToast.replace('{n}', w.action.name))
+            if (names.length === 0) {
+              // 没装成（失败 / 被让开 / 无更新）：不需要乐观隐藏，直接清状态并读回最新结果。
+              setAction(null)
+              await reload()
+              return
+            }
+            // 复用 tag 缓存补一轮 check，重读磁盘上的已装版本：校正剩余可更新列表与「上次检查」时间。
             const entry = { kind: 'recheck', name: '', cancelled: false, silent: true, at: Date.now() }
-            watchRef.current = { action: entry, sawRunning: false, at: Date.now() }
+            watchRef.current = { action: entry, sawRunning: true, at: Date.now() }
             setAction(entry)
-            await post('run', { mode: 'check', names: [], fresh: false, force: false })
-          } else {
-            if (w.action.kind === 'recheck') setRemoved([])
-            else if (w.action.cancelled) setHint(T.upCancelled)
-            setAction(null)
-            await reload()
+            const recheck = await post('run', { mode: 'check', names: [], fresh: false, force: false })
+            if (stopped) return
+            if (!recheck.ok || recheck.payload?.started === false) {
+              // 后台 check 没能开跑：结束动作态；已装成包的乐观隐藏保留到下一次手动检查或刷新页面。
+              watchRef.current = null
+              setAction(null)
+              await reload()
+            }
+            return
           }
+          if (w.action.kind === 'recheck' || w.action.kind === 'check') setRemoved([])
+          else if (w.action.cancelled) setHint(T.upCancelled)
+          setAction(null)
+          await reload()
         }
         const every = runningFlag ? 1500 : 15000
         void tick()
