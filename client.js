@@ -161,6 +161,42 @@ window.__ModuleLoader__.load({
         vanishedNote: '包被卸掉了（装前有、装后没了）；已自动恢复到原版本',
         vanishedBroken: '包被卸掉了且没能恢复，需要手动重装',
         versionsTab: '版本管理',
+        updatesTab: '插件更新',
+        upSubtitle: '检查已安装插件的新版本，展开即可查看更新日志',
+        upTabUpdates: '可更新',
+        upTabAll: '全部插件',
+        upTabTools: '记录与工具',
+        upCheck: '检查更新',
+        upChecking: '检查中…',
+        upAllUpdate: '全部更新',
+        upUpdate: '更新',
+        upUpdating: '更新中…',
+        upSettings: '设置',
+        upCloseSettings: '收起设置',
+        upNotes: '更新日志',
+        upNotesHide: '收起日志',
+        upLastCheck: '上次检查 {t}',
+        upNeverChecked: '尚未完成检查',
+        upCheckingAuto: '正在后台检查新版本…',
+        upEmptyTitle: '没有可更新的插件',
+        upEmptySub: '已检查插件均为最新版本；也可点击「检查更新」重新扫描一次。',
+        upLaggedOnly: '检测到镜像源尚未同步官方新版（{n} 个），可稍后再试',
+        upNotesEmpty: '暂未找到该版本的更新日志',
+        upNotesRetry: '重试',
+        upNotesMore: '展开全部（剩余 {n} 段）',
+        upNotesLess: '收起部分',
+        upNotesOrigin: '原文',
+        upUpdatedToast: '{n} 已更新到最新版本',
+        upUpdateFail: '更新未完成：',
+        upAutoRefreshHint: '数据来自本机 dsh-aupdate 后端 · 共 {n} 个已安装依赖',
+        upSearchPlaceholder: '搜索插件名称…',
+        upCancel: '取消本轮',
+        upCancelled: '已请求取消本轮任务',
+        upVersionsBtn: '历史版本',
+        upSwitchDone: '已切换到 {v}',
+        upLaggedBadge: '镜像落后',
+        upBlockedBadge: '兼容性受限',
+        upMonogramEmpty: '?',
         starPrompt: '顺手留颗 Star，作者能高兴一整天',
         starCta: '行，给你一颗 Star',
         versionsTitle: '版本管理',
@@ -343,6 +379,8 @@ window.__ModuleLoader__.load({
         toastBodyFound: '下面是能升级到的新版本；自动安装关掉时只会检查，不会动手。',
         toastMore: '还有 {n} 个',
         toastDismiss: '知道了',
+        toastOpen: '去更新',
+        toastCardHint: '点击卡片跳转到「插件更新」页面',
         keepTitle: '保留期限',
         keepHint: '到期自动清掉旧的更新记录、运行日志与按包备份；0 表示一直保留。回滚记录会和对应更新一起保留',
         keepHistory: '更新记录保留',
@@ -548,6 +586,42 @@ window.__ModuleLoader__.load({
         vanishedNote: 'A package vanished (present before, gone after); restored to the previous version',
         vanishedBroken: 'A package vanished and could not be restored; reinstall it manually',
         versionsTab: 'Versions',
+        updatesTab: 'Plugin updates',
+        upSubtitle: 'Check installed plugins for new versions; release notes are shown inline',
+        upTabUpdates: 'Updates',
+        upTabAll: 'All plugins',
+        upTabTools: 'History & tools',
+        upCheck: 'Check updates',
+        upChecking: 'Checking…',
+        upAllUpdate: 'Update all',
+        upUpdate: 'Update',
+        upUpdating: 'Updating…',
+        upSettings: 'Settings',
+        upCloseSettings: 'Hide settings',
+        upNotes: 'Release notes',
+        upNotesHide: 'Hide notes',
+        upLastCheck: 'Last checked {t}',
+        upNeverChecked: 'Not checked yet',
+        upCheckingAuto: 'Checking for updates in the background…',
+        upEmptyTitle: 'Everything is up to date',
+        upEmptySub: 'All checked plugins are on their latest versions, or click Check updates to scan again.',
+        upLaggedOnly: '{n} package(s) lag on the mirror registry; try again later',
+        upNotesEmpty: 'No release notes found for this version',
+        upNotesRetry: 'Retry',
+        upNotesMore: 'Show all ({n} more blocks)',
+        upNotesLess: 'Show less',
+        upNotesOrigin: 'Source',
+        upUpdatedToast: '{n} updated',
+        upUpdateFail: 'Update did not finish: ',
+        upAutoRefreshHint: 'Served locally by dsh-aupdate · {n} installed dependencies',
+        upSearchPlaceholder: 'Search plugins…',
+        upCancel: 'Cancel run',
+        upCancelled: 'Cancel requested',
+        upVersionsBtn: 'Versions',
+        upSwitchDone: 'Switched to {v}',
+        upLaggedBadge: 'Mirror behind',
+        upBlockedBadge: 'Compatibility',
+        upMonogramEmpty: '?',
         starPrompt: 'Leave a star — the author will beam all day',
         starCta: 'Give a star',
         versionsTitle: 'Version manager',
@@ -730,6 +804,8 @@ window.__ModuleLoader__.load({
         toastBodyFound: 'Newer versions are available. With auto-install off this only checks; nothing is installed.',
         toastMore: 'and {n} more',
         toastDismiss: 'Got it',
+        toastOpen: 'View updates',
+        toastCardHint: 'Click the card to open the plugin updates page',
         keepTitle: 'Retention',
         keepHint: 'Older update records and log lines are removed automatically; 0 means keep forever. A rollback is kept together with the update it reverses',
         keepHistory: 'History retention',
@@ -1233,7 +1309,7 @@ window.__ModuleLoader__.load({
 .dsh-au-rec>.dsh-au-row{padding:8px 3px;border-radius:var(--au-radius-sm);transition:background .15s;align-items:center}
 .dsh-au-rec>.dsh-au-row:hover{background:var(--au-hover)}
 
-.dsh-au-toast{--au-toast-accent:var(--au-blue,#2f6bff);position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;flex-direction:column;gap:9px;box-sizing:border-box;width:340px;max-width:calc(100vw - 32px);padding:14px 16px;border-radius:16px;
+.dsh-au-toast{--au-toast-accent:var(--au-blue,#2f6bff);--au-paper:var(--dsw-alias-bg-layer-1,#fff);--au-ink:var(--dsw-alias-label-primary,#14284b);--au-blue:var(--dsw-alias-button-info-fill,#2f6bff);--au-line-2:var(--dsw-alias-border-l3,#14284b3d);position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;flex-direction:column;gap:9px;box-sizing:border-box;width:340px;max-width:calc(100vw - 32px);padding:14px 16px;border-radius:16px;
   /* 和市场卡片同一套语言：纸面 + 描边 + 硬偏移投影；这里的变量不依赖 .dsh-au-wrap，浮层不在它的子树里 */
   border:1px solid var(--dsw-alias-border-l3,rgba(20,40,75,.24));
   background:var(--dsw-alias-bg-layer-1,#fff);
@@ -1249,6 +1325,9 @@ window.__ModuleLoader__.load({
 .dsh-au-toast-body{color:var(--dsw-alias-label-secondary,rgba(128,128,128,1));line-height:1.55;font-size:12.5px}
 .dsh-au-toast-list{display:flex;flex-direction:column;gap:2px;max-height:190px;overflow:auto;margin:0 -4px}
 .dsh-au-toast-item{display:flex;align-items:baseline;gap:8px;padding:3px 6px;border-radius:6px;background:var(--dsw-alias-bg-mask-1,rgba(128,128,128,.08))}
+.dsh-au-toast.linkable,.dsh-au-toast.linkable .dsh-au-toast-head,.dsh-au-toast.linkable .dsh-au-toast-body,.dsh-au-toast.linkable .dsh-au-toast-more,.dsh-au-toast.linkable .dsh-au-toast-badge{cursor:pointer}
+.dsh-au-toast.linkable .dsh-au-toast-item{cursor:pointer;transition:background .15s ease}
+.dsh-au-toast.linkable .dsh-au-toast-item:hover,.dsh-au-toast.linkable .dsh-au-toast-item:focus-visible{background:var(--dsw-alias-bg-hover,rgba(128,128,128,.18));outline:none}
 .dsh-au-toast-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-primary,inherit)}
 .dsh-au-toast-ver{flex:0 0 auto;font-size:11.5px;color:var(--dsw-alias-label-tertiary,rgba(128,128,128,.95));font-variant-numeric:tabular-nums}
 .dsh-au-toast-more{font-size:11.5px;color:var(--dsw-alias-label-caption,rgba(128,128,128,.85))}
@@ -1467,6 +1546,90 @@ window.__ModuleLoader__.load({
   .dsh-au-repair-notice.dsh-au-repair-err{color:#ff8aa8}
 }
 
+/* ── 插件更新首页（参考插件市场「更新」页：白底圆角卡、蓝色主按钮、文字子标签） ── */
+.dsh-au-uproot{gap:14px}
+.dsh-au-upbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dsh-au-upsearchwrap{position:relative;flex:1 1 240px;max-width:460px;display:flex;align-items:center}
+.dsh-au-upsearchicon{position:absolute;left:11px;display:inline-flex;color:var(--au-caption);pointer-events:none}
+.dsh-au-upsearch{width:100%;padding:8px 32px 8px 34px;font-size:13px;border-radius:10px;
+  border:1px solid var(--au-line-2);background:var(--au-paper);color:var(--au-ink)}
+.dsh-au-upsearch:focus{outline:none;border-color:var(--au-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--au-blue) 16%,transparent)}
+.dsh-au-upclear{position:absolute;right:8px;border:0;background:transparent;color:var(--au-caption);
+  cursor:pointer;padding:2px 6px;font-size:14px;border-radius:6px}
+.dsh-au-upclear:hover{background:var(--au-hover);color:var(--au-ink)}
+.dsh-au-upbarbtns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dsh-au-upnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--au-line);padding-bottom:0}
+.dsh-au-uptabs{display:flex;align-items:center;gap:22px}
+.dsh-au-uptab{position:relative;padding:8px 0 10px;border:0;background:transparent;cursor:pointer;
+  font:inherit;font-size:13.5px;font-weight:500;color:var(--au-slate);display:inline-flex;align-items:center;gap:6px}
+.dsh-au-uptab:hover{color:var(--au-ink)}
+.dsh-au-uptab.active{color:var(--au-ink);font-weight:600}
+.dsh-au-uptab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:2px;background:var(--au-blue)}
+.dsh-au-upcount{min-width:20px;padding:0 6px;border-radius:999px;font-size:11px;line-height:1.7;text-align:center;
+  background:color-mix(in srgb,var(--au-blue) 12%,transparent);color:var(--au-blue);font-variant-numeric:tabular-nums}
+.dsh-au-upmeta{font-size:12px;color:var(--au-caption);display:flex;align-items:center;gap:6px}
+.dsh-au-upbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 18px;
+  border-radius:9px;border:1px solid transparent;background:#2f5bff;color:#fff;font:inherit;font-size:13px;font-weight:600;
+  line-height:1.3;cursor:pointer;white-space:nowrap;transition:background .15s,opacity .15s}
+.dsh-au-upbtn:hover:not(:disabled){background:#244be0}
+.dsh-au-upbtn:disabled{opacity:.5;cursor:default}
+.dsh-au-upbtn:focus-visible{outline:2px solid #2f5bff;outline-offset:2px}
+.dsh-au-upbtn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 15px;
+  border-radius:9px;border:1px solid var(--au-line-2);background:var(--au-paper);color:var(--au-ink);
+  font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s}
+.dsh-au-upbtn-ghost:hover:not(:disabled){background:var(--au-hover)}
+.dsh-au-upbtn-ghost:disabled{opacity:.5;cursor:default}
+.dsh-au-upbtn-dark{background:#14171f;color:#fff;border-color:#14171f}
+.dsh-au-upbtn-dark:hover:not(:disabled){background:#262b38}
+.dsh-au-uplist{display:flex;flex-direction:column;gap:12px}
+.dsh-au-upcard{border:1px solid var(--au-line-2);border-radius:14px;background:var(--au-paper);
+  padding:18px 20px;display:flex;flex-direction:column;gap:14px;transition:border-color .15s,box-shadow .15s}
+.dsh-au-upcard:hover{border-color:var(--au-line-3)}
+.dsh-au-upcardtop{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dsh-au-upid{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 280px}
+.dsh-au-upava{flex:0 0 auto;width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;letter-spacing:.02em;color:hsl(var(--au-h,220),62%,42%);
+  background:color-mix(in srgb,hsl(var(--au-h,220),75%,60%) 16%,var(--au-paper));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,hsl(var(--au-h,220),70%,55%) 28%,transparent)}
+.dsh-au-upinfo{display:flex;flex-direction:column;gap:5px;min-width:0}
+.dsh-au-upname{font-size:15.5px;font-weight:650;color:var(--au-ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;word-break:break-all}
+.dsh-au-upvers{display:flex;align-items:center;gap:8px;font-size:13.5px;font-variant-numeric:tabular-nums;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--au-slate);flex-wrap:wrap}
+.dsh-au-upfrom{color:var(--au-caption)}
+.dsh-au-uparrow{color:var(--au-caption)}
+.dsh-au-upto{color:#17965b;font-weight:700}
+.dsh-au-upcardact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dsh-au-uplinkbtn{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border:0;border-radius:8px;background:transparent;
+  color:var(--au-slate);font:inherit;font-size:12.5px;cursor:pointer}
+.dsh-au-uplinkbtn:hover{background:var(--au-hover);color:var(--au-ink)}
+.dsh-au-upchev{transition:transform .18s;display:inline-flex}
+.dsh-au-upchev.open{transform:rotate(180deg)}
+.dsh-au-upnoteswrap{border-top:1px solid var(--au-line);padding-top:12px}
+.dsh-au-upnotesbox{padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--au-ink) 3.5%,var(--au-paper));
+  border:1px solid var(--au-line);max-height:300px;overflow:auto}
+.dsh-au-uplinkbtn svg,.dsh-au-upbtn svg{display:block;flex:0 0 auto}
+.dsh-au-upnoteshead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.dsh-au-upnotestag{font-size:12px;font-weight:600;color:var(--au-slate)}
+.dsh-au-upsrc{font-size:12px;color:var(--au-blue);text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.dsh-au-upsrc:hover{text-decoration:underline}
+.dsh-au-upbanner{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 15px;border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--au-blue) 30%,var(--au-line));background:color-mix(in srgb,var(--au-blue) 6%,var(--au-paper))}
+.dsh-au-upbanner-main{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.dsh-au-upprogline{font-size:12px;color:var(--au-slate);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsh-au-upempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:44px 20px;
+  border:1px dashed var(--au-line-3);border-radius:14px;text-align:center;background:var(--au-paper)}
+.dsh-au-upemptyicon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--au-success);background:color-mix(in srgb,var(--au-success) 14%,transparent)}
+.dsh-au-upemptytitle{font-size:15px;font-weight:650;color:var(--au-ink)}
+.dsh-au-upemptysub{font-size:12.5px;color:var(--au-caption);max-width:440px}
+.dsh-au-uprowlist{display:flex;flex-direction:column;gap:8px}
+.dsh-au-upallrow{border:1px solid var(--au-line);border-radius:11px;padding:11px 14px;background:var(--au-paper);
+  display:flex;flex-direction:column;gap:8px}
+.dsh-au-upspin{animation:dsh-au-uprotate 1s linear infinite}
+@keyframes dsh-au-uprotate{to{transform:rotate(360deg)}}
+
 `
 
     /** 只注入一次：id 存在就跳过，重复挂载/热更新都不会叠出第二份样式表。 */
@@ -1474,7 +1637,8 @@ window.__ModuleLoader__.load({
       try {
         const doc = typeof document === 'undefined' ? null : document
         if (doc === null || doc.head === null) return
-        if (doc.getElementById(CSS_ID) !== null) return
+        const existing = doc.getElementById(CSS_ID)
+        if (existing !== null) { existing.textContent = CSS_TEXT; return }
         const tag = doc.createElement('style')
         tag.id = CSS_ID
         tag.setAttribute('data-dsh-aupdate', 'styles')
@@ -2321,6 +2485,41 @@ window.__ModuleLoader__.load({
      *
      * 同一时刻只挂一张：两张叠在右下角会互相挡住，而这两种通知都不紧急。
      */
+    // 宿主插件页的官方导航服务（dsh-client-ui-plugin-manager 通过 reflect.provide 提供）。
+    // 在 apply 里用非阻塞的 ctx.inject(['pluginNavigation']) 拿引用，不把它加进顶层 inject，
+    // 这样即使换到没有插件页的老宿主，本插件照常加载。
+    let pluginNavService = null
+    let layoutService = null
+
+    /** 点通知卡统一跳到插件页的「插件更新」标签页（与具体哪个插件无关的快捷跳转）。 */
+    function navigateToPluginPage() {
+      const nav = pluginNavService
+      try { if (layoutService && typeof layoutService.selectPanel === 'function') layoutService.selectPanel('plugins') } catch {}
+      try { if (nav && typeof nav.openList === 'function') nav.openList() } catch {}
+      const doc = typeof document === 'undefined' ? null : document
+      if (doc === null) return false
+      // openList 会把标签页重置成 installed；插件页刚挂载时按钮还没渲染出来，
+      // 所以立即试一次，再按 100ms 间隔补试若干次，直到切到「插件更新」标签。
+      const clickUpdatesTab = () => {
+        try {
+          const byId = doc.querySelector('[data-plugin-header-part="tabs"] button[id$="-' + NS + '"]')
+          if (byId && typeof byId.click === 'function') { byId.click(); return true }
+          const tabs = doc.querySelectorAll('[data-plugin-header-part="tabs"] [role="tab"]')
+          for (let i = 0; i < tabs.length; i += 1) {
+            if (tabs[i].textContent === T.updatesTab && typeof tabs[i].click === 'function') { tabs[i].click(); return true }
+          }
+        } catch {}
+        return false
+      }
+      if (clickUpdatesTab()) return true
+      let tries = 0
+      const timer = setInterval(() => {
+        tries += 1
+        if (clickUpdatesTab() || tries >= 20) clearInterval(timer)
+      }, 100)
+      return true
+    }
+
     function showNotice(options) {
       const doc = typeof document === 'undefined' ? null : document
       if (doc === null || doc.body === null) return false
@@ -2333,6 +2532,11 @@ window.__ModuleLoader__.load({
       box.className = 'dsh-au-toast'
       box.setAttribute('role', 'status')
       box.setAttribute('aria-live', 'polite')
+      const canJump = typeof options.onOpen === 'function'
+      if (canJump) {
+        box.classList.add('linkable')
+        if (options.cardHint) box.setAttribute('title', options.cardHint)
+      }
 
       if (options.badge) {
         const badge = doc.createElement('div')
@@ -2392,9 +2596,17 @@ window.__ModuleLoader__.load({
 
       const foot = doc.createElement('div')
       foot.className = 'dsh-au-toast-foot'
+      let openAllBtn = null
+      if (canJump && options.openLabel) {
+        openAllBtn = doc.createElement('button')
+        openAllBtn.type = 'button'
+        openAllBtn.className = 'dsh-au-btn dsh-au-primary'
+        openAllBtn.textContent = options.openLabel
+        foot.appendChild(openAllBtn)
+      }
       const close = doc.createElement('button')
       close.type = 'button'
-      close.className = 'dsh-au-btn dsh-au-primary'
+      close.className = canJump && options.openLabel ? 'dsh-au-btn' : 'dsh-au-btn dsh-au-primary'
       close.textContent = options.dismissLabel
       foot.appendChild(close)
       box.appendChild(foot)
@@ -2422,6 +2634,15 @@ window.__ModuleLoader__.load({
       }
       close.addEventListener('click', dismiss)
       xBtn.addEventListener('click', dismiss)
+      if (canJump) {
+        if (openAllBtn) openAllBtn.addEventListener('click', () => { dismiss(); options.onOpen() })
+        box.addEventListener('click', (event) => {
+          const target = event.target
+          if (target && typeof target.closest === 'function' && target.closest('.dsh-au-toast-x,.dsh-au-toast-foot')) return
+          dismiss()
+          options.onOpen()
+        })
+      }
       try { doc.addEventListener('keydown', onKey, true) } catch {}
       // 底部倒计时线：和自动关闭用同一个时长，看得见还剩多久。
       const life = doc.createElement('div')
@@ -2446,6 +2667,9 @@ window.__ModuleLoader__.load({
         rows: rows.slice(0, 12),
         more: rows.length > 12 ? T.toastMore.replace('{n}', String(rows.length - 12)) : '',
         dismissLabel: T.toastDismiss,
+        openLabel: T.toastOpen,
+        cardHint: T.toastCardHint,
+        onOpen: () => { navigateToPluginPage() },
         ms: 15000,
       })
     }
@@ -3987,6 +4211,598 @@ window.__ModuleLoader__.load({
       )
     }
 
+    /* ── 可更新首页：打开即见可更新列表 + 自动加载的更新日志 ───────────────── */
+    const UP_NOTES_CACHE = new Map()
+    const UP_LANG_HEAD_ZH = /^(?:简体中文|简中|中文|chinese|zh|zh-cn|zh-hans)$/iu
+    const UP_LANG_HEAD_EN = /^(?:english|英文|英语|en)$/iu
+
+    /** 兼容 {from,to} / {current,target} / 旧字符串格式，统一成 {name, from, to}。 */
+    function upItemOf(item) {
+      if (item === null || typeof item !== 'object') {
+        const d = describeUpdate(item)
+        if (d === null || d.versions === '') return null
+        const parts = d.versions.split(' → ')
+        return { name: d.name, from: parts[0] || '?', to: parts[1] || '?' }
+      }
+      const name = typeof item.name === 'string' ? item.name : ''
+      if (name === '') return null
+      let from = typeof item.from === 'string' && item.from !== '' ? item.from : (typeof item.current === 'string' ? item.current : '')
+      let to = typeof item.to === 'string' && item.to !== '' ? item.to : (typeof item.target === 'string' ? item.target : '')
+      if (from === '' || to === '') {
+        const d = describeUpdate(item)
+        if (d !== null && d.versions.includes(' → ')) {
+          const parts = d.versions.split(' → ')
+          if (from === '') from = parts[0]
+          if (to === '') to = parts[1]
+        }
+      }
+      if (to === '' || to === '?') return null
+      return { name, from: from || '?', to }
+    }
+
+    /** 头像缩写字：去掉 scope，取字母数字首字符（最多 2 个）。 */
+    function upMonogram(name) {
+      const base = String(name || '').split('/').pop() || ''
+      const clean = base.replace(/^dsh-/iu, '')
+      const m = clean.match(/[a-z0-9]+/giu)
+      if (!m) return base.slice(0, 2).toUpperCase() || T.upMonogramEmpty
+      if (m.length >= 2) return (m[0][0] + m[1][0]).toUpperCase()
+      return clean.slice(0, 2).toUpperCase() || T.upMonogramEmpty
+    }
+
+    function upHue(name) {
+      let hash = 2166136261
+      const s = String(name || '')
+      for (let i = 0; i < s.length; i += 1) {
+        hash ^= s.charCodeAt(i)
+        hash = Math.imul(hash, 16777619)
+      }
+      hash ^= hash >>> 13
+      hash = Math.imul(hash, 0x5bd1e995)
+      hash ^= hash >>> 15
+      return Math.abs(hash) % 360
+    }
+
+    function upSvg(children, size, cls) {
+      return h('svg', {
+        width: size || 15, height: size || 15, viewBox: '0 0 24 24', fill: 'none',
+        stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round',
+        className: cls || undefined, 'aria-hidden': 'true',
+      }, ...children)
+    }
+    function upIconRefresh(spin) {
+      return upSvg([
+        h('path', { key: 'a', d: 'M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5' }),
+        h('path', { key: 'b', d: 'M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5' }),
+      ], 14, spin ? 'dsh-au-upspin' : undefined)
+    }
+    function upIconSearch() {
+      return upSvg([h('circle', { key: 'c', cx: 11, cy: 11, r: 7 }), h('path', { key: 'l', d: 'm20 20-3.5-3.5' })], 15)
+    }
+    function upIconChevron(open) {
+      return h('svg', {
+        width: 13, height: 13, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round',
+        className: open ? 'dsh-au-upchev open' : 'dsh-au-upchev', 'aria-hidden': 'true',
+      }, h('path', { d: 'm6 9 6 6 6-6' }))
+    }
+    function upIconCheck() {
+      return upSvg([h('path', { key: 'p', d: 'M20 6 9 17l-5-5' })], 24)
+    }
+
+    /**
+     * 过滤双语 changelog（如 ### English / ### 简体中文），只保留当前语言段，
+     * 并去掉与卡片标题重复的「## pkg v1.2.3」首行。
+     */
+    function upNotesBlocks(body, name, version) {
+      const raw = notesBlocks(body)
+      const hasZh = raw.some((b) => b.kind === 'h' && UP_LANG_HEAD_ZH.test(b.text.replace(/[*_`]/g, '').trim()))
+      const hasEn = raw.some((b) => b.kind === 'h' && UP_LANG_HEAD_EN.test(b.text.replace(/[*_`]/g, '').trim()))
+      const isZh = LANG === 'zh'
+      const out = []
+      let section = null
+      const dupTitle = new RegExp('^' + String(name || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('/').pop() + '\\s+v?' + String(version || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'iu')
+      for (const b of raw) {
+        if (b.kind === 'h') {
+          const clean = b.text.replace(/[*_`]/g, '').trim()
+          if (UP_LANG_HEAD_ZH.test(clean) || UP_LANG_HEAD_EN.test(clean)) {
+            section = UP_LANG_HEAD_ZH.test(clean) ? 'zh' : 'en'
+            continue
+          }
+          if (dupTitle.test(clean)) continue
+        }
+        if ((hasZh || hasEn) && section !== null) {
+          if (isZh && section === 'en') continue
+          if (!isZh && section === 'zh') continue
+        }
+        out.push(b)
+      }
+      return out
+    }
+
+    function upNotesNode(block, index) {
+      let text = String(block.text || '')
+        .replace(/^(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\s+/u, '')
+        .replace(/\s+/gu, ' ')
+        .trim()
+      if (text.length > 400) text = text.slice(0, 400).trimEnd() + '…'
+      const parts = notesInline(text).map((piece, at) => {
+        if (piece.k === 'b') return h('strong', { key: at, className: 'dsh-au-notesB' }, piece.v)
+        if (piece.k === 'c') return h('code', { key: at, className: 'dsh-au-notesC' }, piece.v)
+        return piece.v
+      })
+      if (block.kind === 'h') return h('div', { key: index, className: 'dsh-au-notesH' }, parts)
+      if (block.kind === 'li') return h('div', { key: index, className: 'dsh-au-notesLi' }, parts)
+      return h('p', { key: index, className: 'dsh-au-notesP' }, parts)
+    }
+
+    /** 卡片内联更新日志：挂载即加载，结果缓存进模块级 Map，切标签再回来不重拉。 */
+    function UpdateNotes(props) {
+      useLang()
+      const cacheKey = String(props.name) + '@' + String(props.version)
+      const [attempt, setAttempt] = useState(0)
+      const [state, setState] = useState(() => {
+        const hit = UP_NOTES_CACHE.get(cacheKey)
+        return hit ? { status: 'ready', notes: hit } : { status: 'loading' }
+      })
+
+      useEffect(() => {
+        const hit = UP_NOTES_CACHE.get(cacheKey)
+        if (hit && attempt === 0) { setState({ status: 'ready', notes: hit }); return undefined }
+        let live = true
+        setState({ status: 'loading' })
+        fetch(endpoint('notes') + '?name=' + encodeURIComponent(props.name) + '&version=' + encodeURIComponent(props.version) + '&lang=' + (LANG === 'en' ? 'en' : 'zh'), {
+          headers: { accept: 'application/json' },
+          cache: 'no-store',
+        })
+          .then((response) => (response.ok ? response.json() : null))
+          .then((payload) => {
+            if (!live) return
+            if (payload === null) { setState({ status: 'error' }); return }
+            UP_NOTES_CACHE.set(cacheKey, payload)
+            setState({ status: 'ready', notes: payload })
+          })
+          .catch(() => { if (live) setState({ status: 'error' }) })
+        return () => { live = false }
+      }, [cacheKey, attempt])
+
+      const blocks = useMemo(
+        () => upNotesBlocks(state.status === 'ready' ? state.notes?.body : '', props.name, props.version),
+        [state, props.name, props.version],
+      )
+      return h('div', null,
+        h('div', { className: 'dsh-au-upnoteshead' },
+          h('span', { className: 'dsh-au-upnotestag' }, T.upNotes + ' · v' + props.version),
+          state.status === 'ready' && state.notes?.url
+            ? h('a', { className: 'dsh-au-upsrc', href: state.notes.url, target: '_blank', rel: 'noopener noreferrer' }, T.upNotesOrigin + ' ↗')
+            : null,
+        ),
+        state.status === 'loading'
+          ? h(Skeleton, { lines: 2 })
+          : state.status === 'error'
+            ? h('div', { className: S.row },
+                h('span', { className: S.hint }, T.notesFailed),
+                h('button', { type: 'button', className: S.btn, onClick: () => setAttempt((n) => n + 1) }, T.upNotesRetry),
+              )
+            : (blocks.length > 0
+                ? h('div', { className: 'dsh-au-upnotesbox' },
+                    blocks.map(upNotesNode),
+                  )
+                : h('div', { className: S.row },
+                    h('span', { className: S.hint }, state.notes?.rateLimited ? T.notesRateLimited : T.upNotesEmpty),
+                    h('button', { type: 'button', className: S.btn, onClick: () => setAttempt((n) => n + 1) }, T.upNotesRetry),
+                  )),
+      )
+    }
+
+    function UpdateCard(props) {
+      const { item, pkg, busyOne, disabled, onUpdate } = props
+      const [showNotes, setShowNotes] = useState(true)
+      const openLabel = showNotes ? T.upNotesHide : T.upNotes
+      return h('div', { className: 'dsh-au-upcard' },
+        h('div', { className: 'dsh-au-upcardtop' },
+          h('div', { className: 'dsh-au-upid' },
+            h('div', { className: 'dsh-au-upava', style: { '--au-h': String(upHue(item.name)) } }, upMonogram(item.name)),
+            h('div', { className: 'dsh-au-upinfo' },
+              h('div', { className: 'dsh-au-upname' },
+                item.name,
+                pkg && pkg.ok === false ? h('span', { className: 'dsh-au-badge warn' }, T.upBlockedBadge) : null,
+              ),
+              h('div', { className: 'dsh-au-upvers' },
+                h('span', { className: 'dsh-au-upfrom' }, 'v' + item.from),
+                h('span', { className: 'dsh-au-uparrow' }, '→'),
+                h('span', { className: 'dsh-au-upto' }, 'v' + item.to),
+              ),
+            ),
+          ),
+          h('div', { className: 'dsh-au-upcardact' },
+            h('button', { type: 'button', className: 'dsh-au-uplinkbtn', 'aria-expanded': showNotes, onClick: () => setShowNotes((v) => !v) },
+              upIconChevron(showNotes), openLabel),
+            h('button', {
+              type: 'button',
+              className: 'dsh-au-upbtn',
+              disabled: disabled || busyOne,
+              onClick: () => onUpdate(item.name),
+            }, upIconRefresh(busyOne), busyOne ? T.upUpdating : T.upUpdate),
+          ),
+        ),
+        showNotes
+          ? h('div', { className: 'dsh-au-upnoteswrap' },
+              h(UpdateNotes, { name: item.name, version: item.to }),
+            )
+          : null,
+      )
+    }
+
+    function UpdatesCenter() {
+      useLang()
+      const [state, setState] = useState(null)
+      const [loaded, setLoaded] = useState(false)
+      const [tab, setTab] = useState('updates')
+      const [query, setQuery] = useState('')
+      const [showSettings, setShowSettings] = useState(false)
+      const [removed, setRemoved] = useState([])
+      const [action, setAction] = useState(null) // {kind:'check'|'all'|'one'|'recheck', name?, cancelled?, at}
+      const [hint, setHint] = useState('')
+      const watchRef = useRef(null) // {action, sawRunning, at}
+      const settingsTopRef = useRef(null)
+      // 「全部插件」标签页里的版本切换
+      const [openName, setOpenName] = useState('')
+      const [lists, setLists] = useState({})
+      const [switchBusy, setSwitchBusy] = useState('')
+
+      const post = useCallback(async (path, body) => {
+        try {
+          const response = await fetch(endpoint(path) + langQuery(), {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', accept: 'application/json' },
+            body: JSON.stringify(body),
+          })
+          const payload = await response.json().catch(() => null)
+          return { ok: response.ok, payload }
+        } catch {
+          return { ok: false, payload: null }
+        }
+      }, [])
+
+      const reload = useCallback(async () => {
+        try {
+          const next = await getState(LANG)
+          applyLang(next?.settings?.lang)
+          setState((prev) => {
+            if (prev === null) return next
+            try { return JSON.stringify(prev) === JSON.stringify(next) ? prev : next } catch { return next }
+          })
+          setLoaded(true)
+          return next
+        } catch {
+          setLoaded(true)
+          return null
+        }
+      }, [])
+
+      const launch = useCallback(async (kind, opts) => {
+        const options = opts || {}
+        if (watchRef.current !== null) return
+        const entry = { kind, name: options.name || '', cancelled: false, silent: options.silent === true, at: Date.now() }
+        setAction(entry)
+        if (!entry.silent) setHint('')
+        watchRef.current = { action: entry, sawRunning: false, at: Date.now() }
+        const body = kind === 'check'
+          ? { mode: 'check', names: [], fresh: true, force: false }
+          : kind === 'one'
+            ? { mode: 'update', names: [entry.name], fresh: true, force: true }
+            : { mode: 'update', names: [], fresh: false, force: true }
+        const sent = await post('run', body)
+        if (!sent.ok) {
+          watchRef.current = null
+          setAction(null)
+          setHint(T.upUpdateFail + (entry.name || ''))
+          return
+        }
+        if (sent.payload?.started === false) {
+          // 已有一轮在跑：直接跟着它的进度，等它结束即可。
+          watchRef.current = { action: { kind: 'check', silent: true, at: Date.now() }, sawRunning: false, at: Date.now() }
+        }
+        void reload()
+      }, [post, reload])
+
+      // 首次拉取 + 超过 5 分钟未检查就自动在后台检查一轮（立即先画缓存列表）。
+      useEffect(() => {
+        void (async () => {
+          const next = await reload()
+          if (next && next.running !== true && watchRef.current === null) {
+            const at = Date.parse(next?.lastRun?.at || '')
+            if (!Number.isFinite(at) || Date.now() - at > 5 * 60 * 1000) {
+              await launch('check', { silent: true })
+            }
+          }
+        })()
+      }, [reload, launch])
+
+      // 轮询：跟踪进行中任务；单包更新完后自动补一轮全量 check，恢复完整可更新列表。
+      const runningFlag = state?.running === true || action !== null
+      useEffect(() => {
+        let stopped = false
+        const tick = async () => {
+          if (stopped) return
+          if (typeof document !== 'undefined' && document.hidden) return
+          const w = watchRef.current
+          const next = await reload()
+          if (stopped || w === null || next === null) return
+          if (next.running === true) { w.sawRunning = true; return }
+          const finished = w.sawRunning || Date.now() - w.at > 8000
+          if (!finished) return
+          watchRef.current = null
+          if (w.action.kind === 'one' && !w.action.cancelled) {
+            // 先乐观隐藏刚装完的包，再用全量 check 校正列表。
+            setRemoved((prev) => prev.includes(w.action.name) ? prev : [...prev, w.action.name])
+            setHint(T.upUpdatedToast.replace('{n}', w.action.name))
+            await reload()
+            const entry = { kind: 'recheck', name: '', cancelled: false, silent: true, at: Date.now() }
+            watchRef.current = { action: entry, sawRunning: false, at: Date.now() }
+            setAction(entry)
+            await post('run', { mode: 'check', names: [], fresh: false, force: false })
+          } else {
+            if (w.action.kind === 'recheck') setRemoved([])
+            else if (w.action.cancelled) setHint(T.upCancelled)
+            setAction(null)
+            await reload()
+          }
+        }
+        const every = runningFlag ? 1500 : 15000
+        void tick()
+        const timer = setInterval(() => { void tick() }, every)
+        const onVis = () => { if (typeof document !== 'undefined' && document.visibilityState === 'visible') void tick() }
+        document.addEventListener('visibilitychange', onVis)
+        return () => { stopped = true; clearInterval(timer); document.removeEventListener('visibilitychange', onVis) }
+      }, [runningFlag, reload, post])
+
+      const packages = useMemo(() => (Array.isArray(state?.packages) ? state.packages : []), [state])
+      const pkgMap = useMemo(() => {
+        const map = new Map()
+        for (const p of packages) map.set(p.name, p)
+        return map
+      }, [packages])
+
+      const updates = useMemo(() => {
+        const list = Array.isArray(state?.lastRun?.updates) ? state.lastRun.updates : []
+        const out = []
+        const seen = new Set()
+        for (const raw of list) {
+          const u = upItemOf(raw)
+          if (u === null || seen.has(u.name) || removed.includes(u.name)) continue
+          seen.add(u.name)
+          out.push(u)
+        }
+        return out
+      }, [state, removed])
+
+      const filteredUpdates = useMemo(() => {
+        const needle = query.trim().toLowerCase()
+        const base = needle === '' ? updates : updates.filter((u) => u.name.toLowerCase().includes(needle))
+        return base.slice().sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+      }, [updates, query])
+
+      const isChecking = state?.running === true && state?.progress == null
+      const isRunning = state?.running === true || action !== null
+      const oneBusyName = action !== null && action.kind === 'one' ? action.name : ''
+
+      const doCancel = useCallback(async () => {
+        if (watchRef.current) watchRef.current.action.cancelled = true
+        setAction((prev) => (prev ? { ...prev, cancelled: true } : prev))
+        await cancelRun()
+        setHint(T.upCancelled)
+        void reload()
+      }, [reload])
+
+      const loadVersions = useCallback(async (name) => {
+        try {
+          const response = await fetch(endpoint('versions') + '?name=' + encodeURIComponent(name) + '&lang=' + (LANG === 'en' ? 'en' : 'zh'), {
+            headers: { accept: 'application/json' }, cache: 'no-store',
+          })
+          if (!response.ok) throw new Error('versions')
+          const payload = await response.json()
+          setLists((prev) => ({ ...prev, [name]: payload }))
+        } catch {}
+      }, [])
+
+      const toggleVersions = useCallback((name) => {
+        if (openName === name) { setOpenName(''); return }
+        setOpenName(name)
+        if (!lists[name]) void loadVersions(name)
+      }, [openName, lists, loadVersions])
+
+      const doSwitch = useCallback(async (name, version) => {
+        if (switchBusy !== '') return
+        setSwitchBusy(name + '@' + version)
+        setHint('')
+        const { ok, payload } = await post('switch', { name, version })
+        setHint(ok ? T.upSwitchDone.replace('{v}', version) : (T.versionsFail + ' · ' + (payload?.reason || '')))
+        setSwitchBusy('')
+        delete lists[name]
+        setLists((prev) => { const next = { ...prev }; delete next[name]; return next })
+        await reload()
+      }, [switchBusy, post, reload, lists])
+
+      const ignoreConflict = useCallback(async (key) => {
+        const keys = Array.isArray(key) ? key : [key]
+        await post('conflicts/ignore', { keys: keys.filter((k) => typeof k === 'string') })
+        await reload()
+      }, [post, reload])
+
+      const lastAt = Date.parse(state?.lastRun?.at || '')
+      const lastCheckText = Number.isFinite(lastAt)
+        ? T.upLastCheck.replace('{t}', new Date(lastAt).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }))
+        : T.upNeverChecked
+
+      const filteredAll = useMemo(() => {
+        const needle = query.trim().toLowerCase()
+        return needle === '' ? packages : packages.filter((p) => String(p.name).toLowerCase().includes(needle))
+      }, [packages, query])
+
+      const progress = state?.progress
+
+      return h('div', { className: S.wrap + ' dsh-au-uproot' },
+        h('div', { className: 'dsh-au-upbar' },
+          h('div', { className: 'dsh-au-upsearchwrap' },
+            h('span', { className: 'dsh-au-upsearchicon' }, upIconSearch()),
+            h('input', {
+              type: 'search',
+              value: query,
+              placeholder: T.upSearchPlaceholder,
+              onChange: (event) => setQuery(event.target.value),
+              className: 'dsh-au-upsearch',
+              'aria-label': T.upSearchPlaceholder,
+            }),
+            query !== '' ? h('button', { type: 'button', className: 'dsh-au-upclear', onClick: () => setQuery(''), 'aria-label': 'clear' }, '×') : null,
+          ),
+          h('div', { className: 'dsh-au-upbarbtns' },
+            h('button', {
+              type: 'button',
+              className: 'dsh-au-upbtn-ghost',
+              onClick: () => {
+                setShowSettings((v) => !v)
+                setTimeout(() => { try { settingsTopRef.current?.scrollIntoView({ block: 'nearest' }) } catch {} }, 40)
+              },
+            }, showSettings ? T.upCloseSettings : T.upSettings),
+            h('button', {
+              type: 'button',
+              className: 'dsh-au-upbtn-ghost dsh-au-upbtn-dark',
+              disabled: isRunning,
+              onClick: () => void launch('check'),
+            }, upIconRefresh(state?.running === true && action?.kind === 'check'), isChecking || action?.kind === 'check' ? T.upChecking : T.upCheck),
+            h('button', {
+              type: 'button',
+              className: 'dsh-au-upbtn',
+              disabled: isRunning || updates.length === 0,
+              onClick: () => void launch('all'),
+            }, updates.length > 0 ? T.upAllUpdate + ' (' + updates.length + ')' : T.upAllUpdate),
+          ),
+        ),
+        h('div', { className: 'dsh-au-upnav' },
+          h('div', { className: 'dsh-au-uptabs', role: 'tablist' },
+            [['updates', T.upTabUpdates, updates.length], ['all', T.upTabAll, packages.length], ['tools', T.upTabTools, null]].map((entry) =>
+              h('button', {
+                key: entry[0],
+                type: 'button',
+                role: 'tab',
+                'aria-selected': tab === entry[0],
+                className: tab === entry[0] ? 'dsh-au-uptab active' : 'dsh-au-uptab',
+                onClick: () => setTab(entry[0]),
+              }, entry[1], entry[2] !== null ? h('span', { className: 'dsh-au-upcount' }, String(entry[2])) : null)),
+          ),
+          h('div', { className: 'dsh-au-upmeta' }, state?.lastRun ? lastCheckText : T.upNeverChecked),
+        ),
+        showSettings
+          ? h('div', { ref: settingsTopRef },
+              h(AutoUpdateCard),
+            )
+          : null,
+        hint ? h('div', { className: S.status }, hint) : null,
+        isRunning
+          ? h('div', { className: 'dsh-au-upbanner' },
+              h('div', { className: 'dsh-au-upbanner-main' },
+                h('div', { style: { fontSize: '12.5px', fontWeight: 500 } },
+                  progress?.phase === 'installing' && progress.total > 0
+                    ? T.progressInstall.replace('{n}', String(progress.index)).replace('{m}', String(progress.total)).replace('{name}', String(progress.name || ''))
+                    : T.upCheckingAuto),
+                progress?.line ? h('div', { className: 'dsh-au-upprogline' }, String(progress.line)) : null,
+              ),
+              state?.running === true
+                ? h('button', { type: 'button', className: 'dsh-au-uplinkbtn', onClick: () => void doCancel() }, T.upCancel)
+                : null,
+            )
+          : null,
+        tab === 'updates'
+          ? (!loaded
+              ? h('div', { className: 'dsh-au-upcard' }, h(Skeleton, { lines: 4 }))
+              : filteredUpdates.length > 0
+                ? h('div', { className: 'dsh-au-uplist' },
+                    filteredUpdates.map((u) => h(UpdateCard, {
+                      key: u.name,
+                      item: u,
+                      pkg: pkgMap.get(u.name),
+                      busyOne: oneBusyName === u.name,
+                      disabled: isRunning,
+                      onUpdate: (name) => { void launch('one', { name }) },
+                    })),
+                  )
+                : (query.trim() !== '' && updates.length > 0
+                    ? h('div', { className: 'dsh-au-upempty' },
+                        h('div', { className: 'dsh-au-upemptytitle' }, T.versionsEmpty),
+                      )
+                    : h('div', { className: 'dsh-au-upempty' },
+                        h('div', { className: 'dsh-au-upemptyicon' }, upIconCheck()),
+                        h('div', { className: 'dsh-au-upemptytitle' }, T.upEmptyTitle),
+                        h('div', { className: 'dsh-au-upemptysub' },
+                          (Array.isArray(state?.lastRun?.lagged) && state.lastRun.lagged.length > 0)
+                            ? T.upLaggedOnly.replace('{n}', String(state.lastRun.lagged.length))
+                            : T.upEmptySub),
+                        h('button', { type: 'button', className: 'dsh-au-upbtn-ghost', disabled: isRunning, onClick: () => void launch('check') },
+                          isRunning ? T.upChecking : T.upCheck),
+                      )))
+          : tab === 'all'
+            ? h('div', { className: 'dsh-au-uprowlist' },
+                (loaded ? filteredAll : []).map((item) => {
+                  const next = updates.find((u) => u.name === item.name)
+                  const expanded = openName === item.name
+                  const listed = lists[item.name]
+                  return h('div', { key: item.name, className: 'dsh-au-upallrow' },
+                    h('div', { className: S.row, style: { alignItems: 'center' } },
+                      h('div', { className: S.labelBox, style: { flex: '1 1 auto' } },
+                        h('span', { style: { fontWeight: 600 } }, item.name),
+                        h('span', { className: S.hint },
+                          T.versionsInstalled + ' ' + (item.version || '—') +
+                          (next ? ' · → v' + next.to : '')),
+                      ),
+                      next ? h('span', { className: 'dsh-au-badge run' }, T.upTabUpdates) : null,
+                      h('button', { type: 'button', className: S.btn, 'aria-expanded': expanded, onClick: () => toggleVersions(item.name) },
+                        expanded ? T.versionsHide : T.upVersionsBtn),
+                    ),
+                    expanded
+                      ? (listed === undefined
+                          ? h(Skeleton, { lines: 2 })
+                          : h('div', { className: 'dsh-au-vlist', style: { maxHeight: '240px' } },
+                              (listed.versions || []).slice(0, 40).map((row) => {
+                                const isCurrent = row.version === item.version
+                                return h('div', { key: row.version, className: 'dsh-au-vrow' },
+                                  h('span', { className: 'dsh-au-vnum' }, row.version),
+                                  isCurrent ? h('span', { className: S.pivot }, T.versionsCurrent) : null,
+                                  isCurrent
+                                    ? null
+                                    : h('div', { className: 'dsh-au-vact' },
+                                        h('button', {
+                                          type: 'button',
+                                          className: S.btn,
+                                          disabled: switchBusy !== '' || row.ok === false,
+                                          onClick: () => void doSwitch(item.name, row.version),
+                                        }, switchBusy === item.name + '@' + row.version ? T.running : T.versionsSwitch)),
+                                )
+                              }),
+                            ))
+                      : null,
+                  )
+                }),
+                loaded && filteredAll.length === 0 ? h('span', { className: S.hint }, T.versionsEmpty) : null,
+              )
+            : (loaded
+                ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
+                    h(LastRunCard, { state: state, attention: packages.filter((p) => p.ok === false || p.version === ''), busy: isRunning }),
+                    h(HistoryCard, { state: state, busy: isRunning, onReload: reload }),
+                    h(BackupCard, { state: state, onReload: reload }),
+                    h(VersionSnapshotCard, { state: state, onReload: reload }),
+                    h(HealthCard, { state: state, onIgnoreConflict: ignoreConflict, busy: isRunning }),
+                    h(RepairCard, { state: state, onReload: reload }),
+                    h(LogCard, null),
+                    h(AboutCard, { version: state?.version, dshVersion: state?.dshVersion }),
+                  )
+                : h('div', { className: S.card }, h(Skeleton, { lines: 4 }))),
+        h('div', { className: S.hint, style: { fontSize: '11.5px', color: 'var(--au-caption)' } },
+          T.upAutoRefreshHint.replace('{n}', String(packages.length || state?.lastRun?.checked || 0))),
+      )
+    }
+
     function VersionsTab() {
       useLang()
       const [state, setState] = useState(null)
@@ -4543,18 +5359,28 @@ window.__ModuleLoader__.load({
         installStyles()
         // 提醒跟着插件一起上、一起卸：ctx.effect 收的是清理函数。
         if (typeof ctx.effect === 'function') ctx.effect(startUpdateNotifier, 'dsh-aupdate: update notices')
+        // 通知卡跳转用的宿主导航服务：非阻塞获取，服务未就绪时不影响插件其余部分。
+        if (typeof ctx.inject === 'function') {
+          ctx.inject(['pluginNavigation'], (scope) => {
+            pluginNavService = scope.pluginNavigation || null
+            try { layoutService = typeof scope.get === 'function' ? scope.get('layout') : null } catch { layoutService = null }
+            if (typeof scope.effect === 'function') {
+              scope.effect(() => () => { pluginNavService = null; layoutService = null }, 'dsh-aupdate: plugin navigation ref')
+            }
+          })
+        }
         // key 的格式是「包名#条目id」：本插件在 cordis.patch.yml 里的条目 id 就是包名本身，
         // 和 dsh-ops 的 dsh-ops#dsh-ops 一样。写成 #auto-update 之类是挂不上的。
         ctx.slots.inject('plugins.row.config', () => ctx.slots.register({
           name: 'plugins.row.config',
           key: NS + '#' + NS,
-        }, (props) => (props && props.view === 'summary' ? h(AutoUpdateSummary) : h(AutoUpdateCard))))
+        }, (props) => (props && props.view === 'summary' ? h(AutoUpdateSummary) : h(UpdatesCenter))))
 
-        // bundle 级配置页用包名做 key，和 free-search 的写法一致。
+        // bundle 级配置页用包名做 key，和 free-search 的写法一致：点开插件直接看可更新列表。
         ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
           name: 'plugins.bundle.config',
           key: NS,
-        }, (props) => (props && props.view === 'summary' ? h(AutoUpdateSummary) : h(AutoUpdateCard))))
+        }, (props) => (props && props.view === 'summary' ? h(AutoUpdateSummary) : h(UpdatesCenter))))
 
         // 插件页标签栏多一个「版本管理」：和插件页那张卡分工——那张管「什么时候自动升」，
         // 这一页管「现在就要某一版」。order 2 排在「已安装/发现」(0) 和市场(1) 之后。
@@ -4562,8 +5388,8 @@ window.__ModuleLoader__.load({
           name: 'plugins.tab',
           id: NS,
           order: 2,
-          label: () => T.versionsTab,
-        }, () => h(VersionsTab)))
+          label: () => T.updatesTab,
+        }, () => h(UpdatesCenter)))
 
         // 注意：这里**故意不再注册** 'settings.section'。
         // 「设置 → 插件更新」原本是独立的一页，现在设置已经在插件页那张卡、
