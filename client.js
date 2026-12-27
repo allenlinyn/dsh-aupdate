@@ -189,6 +189,7 @@ window.__ModuleLoader__.load({
         upNotesLess: '收起部分',
         upNotesOrigin: '原文',
         upUpdatedToast: '{n} 已更新到最新版本',
+        upAllUpdatedToast: '已更新 {n} 个插件，正在刷新可更新列表…',
         upUpdateFail: '更新未完成：',
         upAutoRefreshHint: '数据来自本机 dsh-aupdate 后端 · 共 {n} 个已安装依赖',
         upSearchPlaceholder: '搜索插件名称…',
@@ -616,6 +617,7 @@ window.__ModuleLoader__.load({
         upNotesLess: 'Show less',
         upNotesOrigin: 'Source',
         upUpdatedToast: '{n} updated',
+        upAllUpdatedToast: 'Updated {n} plugin(s); refreshing the list…',
         upUpdateFail: 'Update did not finish: ',
         upAutoRefreshHint: 'Served locally by dsh-aupdate · {n} installed dependencies',
         upSearchPlaceholder: 'Search plugins…',
@@ -1633,6 +1635,15 @@ window.__ModuleLoader__.load({
   display:flex;flex-direction:column;gap:8px}
 .dsh-au-upspin{animation:dsh-au-uprotate 1s linear infinite}
 @keyframes dsh-au-uprotate{to{transform:rotate(360deg)}}
+/* ── 1.1.0：细节与动效收口 ─────────────────────────────────────────
+   修复卡片入场与状态切换用轻过渡；键盘焦点环统一，减少动态效果下全部关闭。 */
+@keyframes dsh-au-card-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dsh-au-repair-result,.dsh-au-repair-progress{animation:dsh-au-card-in .22s var(--au-ease) both;transition:border-color .2s var(--au-ease),background-color .2s var(--au-ease)}
+.dsh-au-repair-item{transition:border-color .16s var(--au-ease),background-color .16s var(--au-ease)}
+.dsh-au-wrap :is(button,input,summary,a):focus-visible{outline:2px solid var(--au-blue,#2f6bff);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  .dsh-au-repair-result,.dsh-au-repair-progress,.dsh-au-repair-item{animation:none!important;transition:none!important}
+}
 
 `
 
@@ -3607,6 +3618,11 @@ window.__ModuleLoader__.load({
         let timer = null
         const tick = async () => {
           if (cancelled || !aliveRef.current) return
+          // 页面不可见时不轮询 /repair；回到前台由 onVisible 立即补一次。
+          if (typeof document !== 'undefined' && document.hidden) {
+            timer = setTimeout(() => { void tick() }, REPAIR_POLL_MS)
+            return
+          }
           let next = null
           let ok = false
           try {
@@ -3636,12 +3652,18 @@ window.__ModuleLoader__.load({
             timer = setTimeout(() => { void tick() }, REPAIR_POLL_MS)
             return
           }
+          // 本轮修复已结算：清掉上一轮残留的启动失败提示，避免与新结果并排显示。
+          setNotice(null)
           startedIdRef.current = ''
           startedAtRef.current = 0
           startedBaselineRef.current = ''
           setWatching(false)
           void loadPlan(true)
         }
+        const onVisible = () => {
+          if (typeof document !== 'undefined' && document.visibilityState === 'visible') void tick()
+        }
+        document.addEventListener('visibilitychange', onVisible)
         if (watchKickRef.current) {
           watchKickRef.current = false
           void tick()
@@ -3651,6 +3673,7 @@ window.__ModuleLoader__.load({
         return () => {
           cancelled = true
           if (timer !== null) clearTimeout(timer)
+          document.removeEventListener('visibilitychange', onVisible)
         }
       }, [pollingActive, watchKick, langKey, commitRepair, loadPlan])
 
@@ -3841,7 +3864,8 @@ window.__ModuleLoader__.load({
       const unrepairedNames = last && Array.isArray(last.unrepaired) ? last.unrepaired.filter((name) => typeof name === 'string' && name !== '') : []
       const resultStatusText = last ? repairStatusLabel(last.status) : ''
       // repaired 只有在逐项 verified===true 时才代表已验证激活；有未验证项时不得沿用「已生效」的顶部结论。
-      const awaitingTop = last !== null && last.status === 'repaired' && items.some((item) => item.outcome === 'repaired' && item.verified !== true)
+      // 部分完成里若仍有「已修复但未验证激活」的项，顶部也不能显示成已生效。
+      const awaitingTop = last !== null && (last.status === 'repaired' || last.status === 'partial') && items.some((item) => item.outcome === 'repaired' && item.verified !== true)
       const resultTone = awaitingTop ? 'warn' : (last ? (REPAIR_RESULT_TONE[last.status] || '') : '')
       const backendStatusText = last && !awaitingTop && typeof last.statusText === 'string' ? last.statusText : ''
 
@@ -4244,6 +4268,20 @@ window.__ModuleLoader__.load({
       return { name, from: from || '?', to }
     }
 
+    /** 从 lastRun.installed（形如 "name@version" / "name@version !failed"）取出真正装成的包名。 */
+    function upInstalledNames(last) {
+      const out = []
+      const rows = Array.isArray(last?.installed) ? last.installed : []
+      for (const row of rows) {
+        if (typeof row !== 'string' || row.endsWith('!failed')) continue
+        const clean = row.replace(/\s+!failed$/u, '').trim()
+        const at = clean.lastIndexOf('@')
+        const pkg = (at > 0 ? clean.slice(0, at) : clean).trim()
+        if (pkg !== '' && !out.includes(pkg)) out.push(pkg)
+      }
+      return out
+    }
+
     /** 头像缩写字：去掉 scope，取字母数字首字符（最多 2 个）。 */
     function upMonogram(name) {
       const base = String(name || '').split('/').pop() || ''
@@ -4507,6 +4545,9 @@ window.__ModuleLoader__.load({
         if (sent.payload?.started === false) {
           // 已有一轮在跑：直接跟着它的进度，等它结束即可。
           watchRef.current = { action: { kind: 'check', silent: true, at: Date.now() }, sawRunning: false, at: Date.now() }
+        } else if (watchRef.current !== null) {
+          // /run 在回话前已同步挂上 running：之后看到 running === false 就是这一轮结束了。
+          watchRef.current.sawRunning = true
         }
         void reload()
       }, [post, reload])
@@ -4524,7 +4565,7 @@ window.__ModuleLoader__.load({
         })()
       }, [reload, launch])
 
-      // 轮询：跟踪进行中任务；单包更新完后自动补一轮全量 check，恢复完整可更新列表。
+      // 轮询：跟踪进行中任务；更新（全部或单个）装完后自动补一轮全量 check，恢复完整可更新列表。
       const runningFlag = state?.running === true || action !== null
       useEffect(() => {
         let stopped = false
@@ -4538,21 +4579,40 @@ window.__ModuleLoader__.load({
           const finished = w.sawRunning || Date.now() - w.at > 8000
           if (!finished) return
           watchRef.current = null
-          if (w.action.kind === 'one' && !w.action.cancelled) {
-            // 先乐观隐藏刚装完的包，再用全量 check 校正列表。
-            setRemoved((prev) => prev.includes(w.action.name) ? prev : [...prev, w.action.name])
-            setHint(T.upUpdatedToast.replace('{n}', w.action.name))
-            await reload()
+          if (w.action.kind === 'one' || w.action.kind === 'all') {
+            const succeeded = upInstalledNames(next.lastRun)
+            const names = w.action.kind === 'one' ? succeeded.filter((n) => n === w.action.name) : succeeded
+            if (names.length > 0) {
+              // 先乐观隐藏已装成的包：update 轮的 lastRun.updates 仍是装前清单，直接 reload 会把它们再列出来。
+              setRemoved((prev) => Array.from(new Set(prev.concat(names))))
+            }
+            if (w.action.cancelled) setHint(T.upCancelled)
+            else if (w.action.kind === 'all' && names.length > 0) setHint(T.upAllUpdatedToast.replace('{n}', String(names.length)))
+            else if (w.action.kind === 'one' && names.length > 0) setHint(T.upUpdatedToast.replace('{n}', w.action.name))
+            if (names.length === 0) {
+              // 没装成（失败 / 被让开 / 无更新）：不需要乐观隐藏，直接清状态并读回最新结果。
+              setAction(null)
+              await reload()
+              return
+            }
+            // 复用 tag 缓存补一轮 check，重读磁盘上的已装版本：校正剩余可更新列表与「上次检查」时间。
             const entry = { kind: 'recheck', name: '', cancelled: false, silent: true, at: Date.now() }
-            watchRef.current = { action: entry, sawRunning: false, at: Date.now() }
+            watchRef.current = { action: entry, sawRunning: true, at: Date.now() }
             setAction(entry)
-            await post('run', { mode: 'check', names: [], fresh: false, force: false })
-          } else {
-            if (w.action.kind === 'recheck') setRemoved([])
-            else if (w.action.cancelled) setHint(T.upCancelled)
-            setAction(null)
-            await reload()
+            const recheck = await post('run', { mode: 'check', names: [], fresh: false, force: false })
+            if (stopped) return
+            if (!recheck.ok || recheck.payload?.started === false) {
+              // 后台 check 没能开跑：结束动作态；已装成包的乐观隐藏保留到下一次手动检查或刷新页面。
+              watchRef.current = null
+              setAction(null)
+              await reload()
+            }
+            return
           }
+          if (w.action.kind === 'recheck' || w.action.kind === 'check') setRemoved([])
+          else if (w.action.cancelled) setHint(T.upCancelled)
+          setAction(null)
+          await reload()
         }
         const every = runningFlag ? 1500 : 15000
         void tick()
@@ -4866,8 +4926,10 @@ window.__ModuleLoader__.load({
       // 空闲时 15 秒拉一次 /state（不碰 registry），够让统计跟上后台轮次；
       // 切版本/跑一轮期间改回 3 秒，进度才跟得上。页面不可见时跳过轮询，
       // 重新可见时立刻补一次，既不浪费扫描也不让数据停在旧值。
+      // 修复/切版本也在后台改文件与热重载，主 state 要跟着加速轮询；否则修复完成后统计卡会停在旧值。
+      const activeBackground = state?.repair?.busy === true || state?.running === true || state?.switching === true
       useEffect(() => {
-        const every = busy === '' ? 15000 : 3000
+        const every = busy === '' && !activeBackground ? 15000 : 3000
         const timer = setInterval(() => {
           if (typeof document !== 'undefined' && document.hidden) return
           void reload()
@@ -4880,7 +4942,7 @@ window.__ModuleLoader__.load({
           clearInterval(timer)
           document.removeEventListener('visibilitychange', onVisible)
         }
-      }, [busy, reload])
+      }, [busy, activeBackground, reload])
 
       const post = useCallback(async (path, body) => {
         try {
