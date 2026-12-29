@@ -12,7 +12,7 @@
 
 ![版本管理](assets/screenshot-1-versions.png)
 
-「插件」页顶栏的**版本管理**是主界面：工具条、四格现状数字、插件列表、更新记录、运行日志、关于。以上为 1.1.0 同系界面实拍，截图只裁取插件区域，不含侧栏与个人信息。
+「插件」页顶栏的**版本管理**是主界面：工具条、四格现状数字、插件列表、更新记录、运行日志、关于。以下为 1.1 系界面实拍，截图只裁取插件区域，不含侧栏与个人信息；1.2.0 的新增开关位于 `dsh-aupdate` 的设置卡片内。
 
 ![版本级忽略](assets/screenshot-5-version-ignore.png)
 
@@ -27,6 +27,12 @@
 ## 一键兼容修复（1.0.9 起）
 
 「版本管理」底部新增**一键修复兼容性问题**卡片。它会找出当前 profile 中已选、但因版本不兼容被 DSH 拒绝的插件：本地插件只修正过旧的 engines.dsh / DSH peer 声明，注册表插件换装兼容版本；变更前备份，宿主重载后回读，未激活或失败时自动恢复。需要改业务代码或依赖旧接口的插件不会被自动猜测修复，会给出原因与可执行命令。详细边界见[使用说明](docs/guide.zh-CN.md)。
+
+## 1.2.0 预发布细分与 GitHub Release 源
+
+- **普通包的预发布 / `next` 检出**：开启「允许预发布」（`allowPrerelease`）后，普通 npm 包不再只盯 `latest`——默认同时查 `next` 标签（`prereleaseNextTag`，例如 `dsh-design-studio` 的 `next` = `3.0.0-beta.1`），也可额外开启「扫描全量预发布版本」（`prereleaseAll`）。检出的候选与正式版一样经过忽略版本、大版本策略、DSH 兼容预检与失败抑制；`allowPrerelease` 关闭时这两项置灰不生效。
+- **GitHub Release 更新源**：本地 `file:...tgz` 装的包（如 `dsh-ops`）即使 npm 上没发新版，也能从 GitHub Release 检出更新——默认按包内 `package.json` 的仓库地址自动识别（`githubReleaseCheck`），也可在设置里按「`包名 = owner/repo`」逐行指定仓库（`githubSources`）。下载的 `.tgz` 必须通过 SHA256 校验（优先 GitHub asset `digest`，回退 `SHA256SUMS`）与包名/版本/`engines.dsh` 预检，才用宿主 `dsh plugin add` 安装。三道安装闸、备份与自动回滚全部保留。
+- **本地 tgz 包的版本管理**：本地 tgz 包在「版本管理」中显示 GitHub 徽标（不提供在线卸载按钮），展开可看到 GitHub Release 与 npm 的合并版本列表，手动切换不受自动检查总开关限制，回滚直接读按包备份目录。
 
 ## 1.1.0 细节打磨
 
@@ -61,7 +67,7 @@ https://github.com/CalmSun/dsh-aupdate
 或者用命令行装到指定的 profile：
 
 ```sh
-dsh plugin --profile desktop add dsh-aupdate@1.1.0
+dsh plugin --profile desktop add dsh-aupdate@1.2.0
 ```
 
 装完重启 DSH 一次（宿主半边需要新一世代才加载），之后在插件页 `dsh-aupdate` 那一行里改设置。
@@ -71,10 +77,10 @@ dsh plugin --profile desktop add dsh-aupdate@1.1.0
 
 | 项目 | 当前依据 |
 | --- | --- |
-| 源码版本 | `1.1.0` · 以 [package.json](package.json) 为准 |
+| 源码版本 | `1.2.0` · 以 [package.json](package.json) 为准 |
 | 分发方式 | `npm` · [Releases](https://github.com/CalmSun/dsh-aupdate/releases) |
 | DSH 兼容声明 | `engines.dsh: >=0.2.0-rc.1` |
-| 本轮实测宿主 | DSH `0.3.0-rc.2`（隔离 profile 与桌面 profile） |
+| 本轮实测宿主 | DSH `0.4.0-rc.1`（隔离临时目录实测预发布与 GitHub 源候选检出、SHA256 拦截与安装包校验，未改动真实 profile 安装状态） |
 | 宿主 Node.js | 不单独声明，跟随宿主 |
 | 开发状态 | [Issues](https://github.com/CalmSun/dsh-aupdate/issues) · [更新日志](CHANGELOG.md) |
 

@@ -9,6 +9,37 @@
 > `package.json`（是拿前一个提交的状态发布的）。因此它们**没有对应的 git tag 与 Release**，
 > 也不在下面的 `## [x.y.z]` 列表里。要装请用 npm 版本号，或直接装 latest。
 
+## [1.2.0] — 2026-12-29
+
+补上两类此前永远检不到更新的包：普通包挂在 `next` 等标签上的预发布版本，以及本地 `file:*.tgz` 安装、在 GitHub 发新版的插件（如 `dsh-ops`）。
+
+### 新增
+
+- **预发布细分开关**（依附 `allowPrerelease`，关闭时两项都置灰且不生效）：
+  - `prereleaseNextTag`（默认 `true`）：普通包除 `latest` 外同时查 npm 的 `next` 标签；若 `next` 版本高于当前已装版本、非「忽略此版本」、符合大版本策略且通过 `engines.dsh` / DSH peer 兼容预检，则纳入更新（记录来源标签 `tag: "next"`）。
+  - `prereleaseAll`（默认 `false`）：开启后再用缓存的 `/versions` 元数据扫描全量 `versions`，找出所有高于当前版的预发布候选，走与 `next` 相同的忽略版本 / 大版本 / 兼容预检与 `last-known-good` 过滤；仍遵守失败抑制，不会对被拦下的版本重复尝试安装。
+  - 版本列表（`/versions`）与手动「切换版本」原本就展示预发布行并标红不兼容版本，本次不改其交互。
+- **GitHub Release 更新源**（针对本地 `file:*.tgz` 包）：
+  - `githubReleaseCheck`（默认 `true`）：允许按已装包 `package.json` 的 `repository` / `homepage` / `bugs` 字段自动识别 GitHub 仓库（支持 `git+https://...`、`git@github.com:...` 等形式）。显式映射（`githubSources`）不受该总开关限制。
+  - `githubSources`（默认 `{}`）：设置页提供「包名 = owner/repo（或 GitHub URL）」每行一条的编辑框，映射的包即使总开关关闭也会检查。
+  - Release 筛选：跳过 `draft` 与 `prerelease` 的 Release；tag 支持 `v0.5.12` 或 `0.5.12`；比对版本高于当前已装版本才进入候选。
+  - 附件匹配：挑与目标包名/版本匹配的 `.tgz` 附件，排除 `SHA256SUMS` 等校验清单文件；手动「切换版本」指定版本号时按精确版本匹配附件。
+  - SHA256 强制校验：优先用 GitHub Release asset 的 `digest`（`sha256:...`），缺失时解析同名 Release 的 `SHA256SUMS` / `*.sha256` 附件；两处都没有则拒绝（`githubNoSha`），哈希不符立即删除 `.partial` 并拒绝（`githubShaMismatch`）。
+  - 包内容预检：下载后用流式 tar 解析读出 `package/package.json`，核对 `name`、`version`，并在 `compatCheck` 开启时核对 `engines.dsh` 范围，全部通过才进入安装。
+  - 安装与兜底三道闸：缓存目录为 `~/.dsh/aupdate-github-tarballs/`（跟随 `dataHome()`），安装走宿主 `dsh plugin --profile <p> add <pkg>@file:<绝对路径>`，复用 `installOne` 的 `canTouch` 占用探测、装前整份备份、装前装后磁盘版本回读与 `vanished` 救回（`beforeSpec` 为本地 tgz 时按原 tgz 装回），以及热加载失败自动回滚旧版。
+  - 缓存清理：只清理缓存目录里不被 profile `package.json` 依赖引用的 `.tgz`（超过 7 天）与遗留 `.partial`（超过 1 小时）及孤儿 `.manifest.json`，绝不碰 profile 的 `_vendor` 目录。
+- **版本管理与回滚对本地 tgz 包放开**：`dependencyFacts` 的 `file:` tgz 行补上 `kind: 'file'`（npm 行 `kind: 'registry'`）；版本行显示 GitHub 徽标并隐藏卸载按钮；展开「可切换版本」时 GitHub 源行（`source: 'github'`、`ok: null`）不带「不自动升级」勾选（它不进 npm `ignoredVersions` 键空间）但可直接点切换，切换接口 `/switch` 传 `{ manual: true }` 允许在总开关关闭时手动切到 GitHub Release。`file:` 包的回滚直接取按包备份目录（`packageBackups`），不再要求 npm 版本号。
+- **更新说明来源**：GitHub 来源版本的 `fromSpec` 为本地 tgz 路径时，`releaseNotesOf` 同样按 `repositoryOf` 解析出的 GitHub 仓库拉取对应版本说明。
+- **运行日志按当前语言渲染**：日志行存 `{ code, args }`（如 `updateInstalled` 第 4 项记 `npm` / `github` 来源），切换语言后历史行文案同步切换。
+- **混合批次不漏装 GitHub 更新**：`applyUpdates` 的 GitHub 安装循环放在 registry 合并安装 `if (!batchDone)` 之外——本轮同时有 ≥2 个 registry 更新合并安装成功时，GitHub 更新照常下载并安装。
+- **本地 tgz 原包丢失时拒绝 npm 替代**：若 `file:` tgz 包的原始 tgz 文件已不在本地（救回 `restorePrevious`、`switchVersion` 热生效失败回退、`rollbackOne` 回滚三条路径），拒绝用 npm 上的同名同版本包替代装回（npm 同名包不一定是同一份构建）；其中 `rollbackOne` 优先从 GitHub Release 重新拉取同一版本的原 tgz 装回，取不到时明确返回 `localTgzMissing` 原因。
+- **预发布版本徽标**：更新列表（插件更新卡片、现状列表、全部插件可更新行）、版本列表和右下角更新提醒里，目标版本带预发布后缀（如 `3.0.0-beta.1`）时显示琥珀色「预发布 / Prerelease」徽标；来自 `next` 标签的候选悬停会提示来源（`lastRun.updates` 同步记录 `tag`）。
+
+### 性能与测试
+
+- **tar 清单读取零拷贝化**：`readTarPackageManifest` 改为只对小头部/元数据做 `takeSmall`、对大文件块直接 `skipBytes` 丢弃，并按 `(size, mtimeMs)` 写入 `.manifest.json` 旁车缓存。实测 43.8MB 的 `dsh-ops-0.5.12.tgz` 下载+SHA256+解包校验约 1.1s，已验证缓存命中约 47ms（优化前缓存命中 8.7s）。
+- **实测（DSH 0.4.0-rc.1，隔离临时目录）**：`dsh-design-studio` 在 `allowPrerelease=false` 时检出 `null`，开启 `prereleaseNextTag` 后从 `next` 检出 `3.0.0-beta.1`，开启 `prereleaseAll` 后亦检出 `3.0.0-beta.1`；`dsh-ops` `file:*.tgz`（`0.5.11`）自动识别 `T-Auto/dsh-ops` 并检出 `v0.5.12`（`>=0.4.0-rc.1` 兼容通过）；错误 SHA256 被拒绝且无残留临时文件；旧 `0.5.11` tgz 被判 `compatBlocked`。全部测试使用副本与临时 `DSH_AUPDATE_SETTINGS` / `DSH_AUPDATE_DATA_HOME` / `AUPDATE_HOME`，未改动真实 profile 与 `~/.dsh` 设置。
+
 ## [1.1.0] — 2026-12-27
 
 在 1.0.9「一键兼容修复」基础上做细节打磨与状态一致性收口，保持功能范围不变，重点降低跨 profile 串状态与后台任务刷新滞后的风险。
